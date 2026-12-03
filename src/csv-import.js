@@ -2,23 +2,23 @@
 // Add data: a spreadsheet saved as CSV is read (lib/csv.js), placed by its coordinates or by the countries it names
 // (features.countryData; lib/countries.js), shown on the map as a preview while it is styled, and added. Change style
 // opens the same panel for a spreadsheet layer already on the map. Leaving with data not yet added asks first.
-import "./item-info.js?v=5.0.0-beta.78";   // first: keeps the files running in the order they were written in (see app.js)
+import "./item-info.js?v=5.0.0-beta.79";   // first: keeps the files running in the order they were written in (see app.js)
 import { PALETTE_HEX, COLOR_RAMPS, DATA_STYLES, SHAPES, readCsv, buildLayerData, styleAvailable, pickAutoStyle, pickAutoFields, aliasOf,
-  buildLayerDef, stateFromLayerDef, pieFields, PIE_MIN, PIE_MAX, isAreas } from "../lib/csv.js?v=5.0.0-beta.78";
-import { countryIndex, detectCountryColumn, matchRows, normCountry, simplifyRings, insidePoint } from "../lib/countries.js?v=5.0.0-beta.78";
-import { COUNTRIES } from "../lib/countries-data.js?v=5.0.0-beta.78";
-import { FeatureLayer } from "./sdk.js?v=5.0.0-beta.78";
-import { state } from "./state.js?v=5.0.0-beta.78";
-import { SDK_VERSION, $, cfg, F, S, t } from "./config.js?v=5.0.0-beta.78";
-import { hexToRgb } from "./branding.js?v=5.0.0-beta.78";
-import { activeMap, frameTarget, goToSafe } from "./views.js?v=5.0.0-beta.78";
-import { dataLayers, markDirty } from "./session.js?v=5.0.0-beta.78";
-import { toast, openPanelName, openPanel, closePanels, openModal, closeModal } from "./ui.js?v=5.0.0-beta.78";
-import { COLOUR_NAMES } from "./sketch.js?v=5.0.0-beta.78";
-import { keepSketchOnTop, removeFromMaps } from "./maps.js?v=5.0.0-beta.78";
-import { buildDataLayer, addDataLayer } from "./data-layers.js?v=5.0.0-beta.78";
-import { endLayerTools } from "./layers-panel.js?v=5.0.0-beta.78";
-import { handleDroppedFile } from "./drag-drop.js?v=5.0.0-beta.78";
+  buildLayerDef, stateFromLayerDef, pieFields, PIE_MIN, PIE_MAX, isAreas } from "../lib/csv.js?v=5.0.0-beta.79";
+import { countryIndex, detectCountryColumn, matchRows, normCountry, simplifyRings, insidePoint } from "../lib/countries.js?v=5.0.0-beta.79";
+import { COUNTRIES } from "../lib/countries-data.js?v=5.0.0-beta.79";
+import { FeatureLayer } from "./sdk.js?v=5.0.0-beta.79";
+import { state } from "./state.js?v=5.0.0-beta.79";
+import { SDK_VERSION, $, cfg, F, S, t } from "./config.js?v=5.0.0-beta.79";
+import { hexToRgb } from "./branding.js?v=5.0.0-beta.79";
+import { activeMap, frameTarget, goToSafe } from "./views.js?v=5.0.0-beta.79";
+import { dataLayers, markDirty } from "./session.js?v=5.0.0-beta.79";
+import { toast, openPanelName, openPanel, closePanels, openModal, closeModal } from "./ui.js?v=5.0.0-beta.79";
+import { COLOUR_NAMES } from "./sketch.js?v=5.0.0-beta.79";
+import { keepSketchOnTop, removeFromMaps } from "./maps.js?v=5.0.0-beta.79";
+import { buildDataLayer, addDataLayer } from "./data-layers.js?v=5.0.0-beta.79";
+import { endLayerTools } from "./layers-panel.js?v=5.0.0-beta.79";
+import { handleDroppedFile } from "./drag-drop.js?v=5.0.0-beta.79";
 
 export let previewLayer = null, previewTimer = 0, prePreviewCam = null, dataLayerSeq = 0;
 const STYLE_TEXT_AREAS = { simple: ["styleAreaSimple", "styleAreaSimpleHint"], categorical: ["styleAreaType", "styleAreaTypeHint"], area_color: ["styleAreaColor", "styleAreaColorHint"] };
@@ -203,7 +203,6 @@ function renderDataPanel() {
   const editing = !!state.addState.editing;
   $("dataH").textContent = editing ? t("changeStyleTitle", { title: state.addState.editing.layer.title || "" }) : S.dataLooksGood;
   $("dataSubmit").textContent = editing ? S.applyStyle : S.addToMap;
-  $("swapRow").hidden = editing || !state.addState.src || state.addState.swappable === false;   // in Change style the points are already placed
   $("dataError").hidden = true; $("llPicker").hidden = true; $("dataControls").hidden = false; $("dataSubmit").disabled = false;
   // categories counted as text columns only: number codes are offered under "By type" but are counted as numbers
   const areas = isAreas(state.addState), country = !editing && state.addState.country;
@@ -212,6 +211,7 @@ function renderDataPanel() {
   $("symH").textContent = areas ? S.areas : S.points; $("sizeRow").hidden = areas;
   let s = t(areas ? "dataSummaryAreas" : "dataSummary", { n: state.addState.features.length, num: state.addState.numeric.length, cat: (state.addState.categoricalText || state.addState.categorical).length });
   if (state.addState.dropped && !country) s += " " + t("dataSkipped", { n: state.addState.dropped });
+  if (state.addState.src && state.addState.src.parsed && state.addState.src.parsed.skippedTop) s += " " + t("dataSkippedTop", { n: state.addState.src.parsed.skippedTop });
   $("dataSummary").textContent = s;
   $("dataSize").value = state.addState.symbolChoices.size; $("dataSizeVal").textContent = state.addState.symbolChoices.size + " px";
   renderStyleList(); renderFieldRows(); renderSymbolBlocks();
@@ -294,24 +294,8 @@ function pieColumnsBox() {
   sync();
   return fs;
 }
-$("dataSwap").addEventListener("click", () => {
-  if (!state.addState || !state.addState.src || state.addState.editing) return;
-  const { name, parsed, latIdx, lonIdx, swapped } = state.addState.src;
-  const pair = latIdx === lonIdx;   // one column with both: turn its order round instead of swapping columns
-  const data = pair ? buildLayerData(name, parsed, latIdx, lonIdx, { swapped: !swapped }) : buildLayerData(name, parsed, lonIdx, latIdx);
-  if (!data.ok) { toast(S.swapNoPoints, 6000); return; }
-  const before = state.addState;
-  data.src = pair ? { name, parsed, latIdx, lonIdx, swapped: !swapped } : { name, parsed, latIdx: lonIdx, lonIdx: latIdx };
-  data.symbolChoices = before.symbolChoices;
-  const keepStyle = styleAvailable(before.style, data);
-  data.style = keepStyle ? before.style : pickAutoStyle(data);
-  data.fieldChoices = keepStyle ? before.fieldChoices : pickAutoFields(data.style, data);
-  state.addState = data;
-  renderDataPanel();
-  updatePreview(true);
-  toast(t("swappedLatLon", { n: data.features.length }));
-  $("dataSwap").focus();
-});
+// 5.0.0-beta.79: no Swap latitude and longitude button. Points that land somewhere unexpected are a moment to work out
+// why (Jason, 3 Dec 2026); the messages for unusable rows ask whether latitude and longitude are the right way round.
 function renderSymbolBlocks() {
   const c = state.addState.symbolChoices, isPie = state.addState.style.id === "pie_chart";
   const single = state.addState.style.id === "simple" || state.addState.style.id === "graduated";
