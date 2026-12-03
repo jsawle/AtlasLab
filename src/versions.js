@@ -1,26 +1,26 @@
 // ============================================================ Versions
 // The Versions table in About: the app's version and the version of each part of it, with what changed, and where the
 // config came from (a file in config/, an ArcGIS Online item, or the manager app's preview).
-import "./arcgis-online.js?v=5.0.0-beta.79";   // first: keeps the files running in the order they were written in (see app.js)
-import { THREED_VERSION } from "../lib/threed.js?v=5.0.0-beta.79";
-import { FISH_VERSION } from "../lib/fish.js?v=5.0.0-beta.79";
-import { COUNTRIES_VERSION } from "../lib/countries.js?v=5.0.0-beta.79";
-import { COUNTRY_DATA_DATE } from "../lib/countries-data.js?v=5.0.0-beta.79";
-import { OUTLINE_VERSION } from "../lib/outline.js?v=5.0.0-beta.79";
-import { QUESTIONS_VERSION } from "../lib/questions.js?v=5.0.0-beta.79";
-import { BASEMAPS_VERSION } from "../lib/basemaps.js?v=5.0.0-beta.79";
-import { CATALOG_VERSION } from "../lib/catalog.js?v=5.0.0-beta.79";
-import { CONFIG_VERSION } from "../lib/config.js?v=5.0.0-beta.79";
-import { CSV_VERSION } from "../lib/csv.js?v=5.0.0-beta.79";
-import { DOC_VERSION, WEBMAP_WRITER_VERSION, WEBMAP_SPEC_VERSION, WEBSCENE_SPEC_VERSION } from "../lib/doc.js?v=5.0.0-beta.79";
-import { FILTER_VERSION } from "../lib/filter.js?v=5.0.0-beta.79";
-import { PAIRS_VERSION } from "../lib/pairs.js?v=5.0.0-beta.79";
-import { RECENT_VERSION } from "../lib/recent.js?v=5.0.0-beta.79";
-import { UNITS_VERSION } from "../lib/units.js?v=5.0.0-beta.79";
-import { STATE_VERSION } from "./state.js?v=5.0.0-beta.79";
-import { APP_VERSION, COMPASS_VERSION, CHARTS_VERSION, PROFILE_VERSION, SKETCH_VERSION, CONFIG_SCHEMA, SDK_VERSION, $, cfgChain, cfgItem, localeFile, cfg, S } from "./config.js?v=5.0.0-beta.79";
-import { SKETCH_LAYERS_VERSION } from "./sketch.js?v=5.0.0-beta.79";
-import { COLUMNS_VERSION } from "./data-layers.js?v=5.0.0-beta.79";
+import "./arcgis-online.js?v=5.0.0-beta.80";   // first: keeps the files running in the order they were written in (see app.js)
+import { THREED_VERSION } from "../lib/threed.js?v=5.0.0-beta.80";
+import { FISH_VERSION } from "../lib/fish.js?v=5.0.0-beta.80";
+import { COUNTRIES_VERSION } from "../lib/countries.js?v=5.0.0-beta.80";
+import { COUNTRY_DATA_DATE } from "../lib/countries-data.js?v=5.0.0-beta.80";
+import { OUTLINE_VERSION } from "../lib/outline.js?v=5.0.0-beta.80";
+import { QUESTIONS_VERSION } from "../lib/questions.js?v=5.0.0-beta.80";
+import { BASEMAPS_VERSION } from "../lib/basemaps.js?v=5.0.0-beta.80";
+import { CATALOG_VERSION } from "../lib/catalog.js?v=5.0.0-beta.80";
+import { CONFIG_VERSION } from "../lib/config.js?v=5.0.0-beta.80";
+import { CSV_VERSION } from "../lib/csv.js?v=5.0.0-beta.80";
+import { DOC_VERSION, WEBMAP_WRITER_VERSION, WEBMAP_SPEC_VERSION, WEBSCENE_SPEC_VERSION } from "../lib/doc.js?v=5.0.0-beta.80";
+import { FILTER_VERSION } from "../lib/filter.js?v=5.0.0-beta.80";
+import { PAIRS_VERSION } from "../lib/pairs.js?v=5.0.0-beta.80";
+import { RECENT_VERSION } from "../lib/recent.js?v=5.0.0-beta.80";
+import { UNITS_VERSION } from "../lib/units.js?v=5.0.0-beta.80";
+import { STATE_VERSION } from "./state.js?v=5.0.0-beta.80";
+import { APP_VERSION, COMPASS_VERSION, CHARTS_VERSION, PROFILE_VERSION, SKETCH_VERSION, CONFIG_SCHEMA, SDK_VERSION, $, cfgChain, cfgItem, localeFile, cfg, S } from "./config.js?v=5.0.0-beta.80";
+import { SKETCH_LAYERS_VERSION } from "./sketch.js?v=5.0.0-beta.80";
+import { COLUMNS_VERSION } from "./data-layers.js?v=5.0.0-beta.80";
 
 // Where the config came from: files in config/, an ArcGIS Online item (5.0.0-beta.58), or the manager's preview.
 function configSource() {
@@ -50,7 +50,7 @@ export function renderVersions() {
     ["Sketch panel", "3.2", "Laid out like Map Viewer's Sketch pane: what the tool in hand does, then what suits it. The plain circle or plain fill is always first among the recent symbols, and a styled fill says how to get back to colours and an outline. A point has recent symbols and a Change symbol view (category, search, symbols). A selected sketch has its name, Pop-up, Duplicate and Delete. One toolbar on the map."],
     ["Sketch styles", "2.3", "Points: symbols from 14 of Esri's sketch styles, the ones Map Viewer's Sketch offers. Lines: patterns and arrows. Text, set up as in Map Viewer: a font (11, from Esri's font service), bold and italic where the font has them, size, colour, a halo with its colour and size, and rotation. Areas, set up as in Map Viewer: fill colour and transparency, outline colour, transparency, width and pattern, or a styled fill (hatches, land use, pencil landscape; 2D only). Tooltips are on while drawing."],
     ["Sketch in 3D", "1.0", "The Sketch toolbar works in the 3D view and in 3D maps with the same tools. Sketches lie on the ground and are saved as flat shapes, so they are the same in 2D."],
-    ["Columns in 3D", COLUMNS_VERSION, "In the main app since 5.0.0-beta.50 (features.columns3d). A spreadsheet layer sized by a number column can be drawn in 3D as a column on each point. Height shows the number, from zero when no value is below zero; the tallest column is about a sixth of the distance across the points, and Size sets how thick the columns are. 2D and the saved style are unchanged; the saved file notes the choice, so the columns come back when it is opened here."],
+    ["Columns in 3D", COLUMNS_VERSION, "In the main app since 5.0.0-beta.50 (features.columns3d). A spreadsheet layer sized by a number column can be drawn in 3D as a column on each point. Height shows the number, from zero when no value is below zero; the tallest column is about a sixth of the distance across the points, and Size sets how thick the columns are. 0.5: columns take the points' shape (circle a cylinder, square a square column, diamond one turned 45°, triangle a three-sided spike). 2D and the saved style are unchanged; the saved file notes the choice, so the columns come back when it is opened here."],
     ["Paired 2D and 3D maps", PAIRS_VERSION, "In the main app since 5.0.0-beta.50 (features.pairs). A web map and a 3D map their author made as two versions of one map: the web map's item has the tag atlas-3d-<the 3D map's item ID> and the 3D map's has atlas-2d-<the web map's item ID>. The 3D button then opens the 3D map, and 2D the web map, at the same place, with your sketches, spreadsheet data and added layers. Filters and the layers switched on belong to each version. Open map shows the pair as one card marked 2D + 3D."],
     ["3D quality", "1.0", "How much work the 3D view does. Low (smaller textures, less memory, no shadows or stars) is chosen for a device with 4 GB of memory or less, 4 processor cores or fewer, or no graphics chip; otherwise medium. A config (threeDQuality) or a link (?quality=low, medium or high) can fix it."],
     ["Tool tips", "1.2", "1.2: in the main app; the Tips on/off switch is taken away for now (a config can bring it back, features.tipsSwitch). Resting the pointer on a tool for about a second, or reaching it by keyboard, says in one line what the tool does. 1.1: every tool of the app's own, not only the toolbar: a layer's tools, Measure, About this map, Questions, the compass, the versions button. The map library's own controls (Search, Home, Zoom, the Sketch toolbar) keep its tooltips. A Tips switch beside the version button turns the tips off and on, and the choice is kept in this browser."],

@@ -2,18 +2,18 @@
 // The Measure tool's menu: distance, area and the coordinates of a place, with the SDK's measurement and coordinate
 // components, and what Measure keeps when the view switches between 2D and 3D (features.keepMeasure). And the units the app shows lengths in (kilometres or miles): worked out at start (lib/units.js), changed
 // with the units switch, and followed by the Sketch tools and the Elevation profile too.
-import "./legend-basemaps.js?v=5.0.0-beta.79";   // first: keeps the files running in the order they were written in (see app.js)
-import { resolveUnits, wholeNumberText, metresOf, lengthText } from "../lib/units.js?v=5.0.0-beta.79";
-import { pathIn3d, distinctPoints, halfwayAlong } from "../lib/threed.js?v=5.0.0-beta.79";
-import { state, late } from "./state.js?v=5.0.0-beta.79";
-import { $, params, cfg, F, S } from "./config.js?v=5.0.0-beta.79";
-import { Portal, reactiveUtils, toolEl, dropEl, Graphic, intl } from "./sdk.js?v=5.0.0-beta.79";
-import { mapView } from "./views.js?v=5.0.0-beta.79";
-import { openPanel, togglePanel } from "./ui.js?v=5.0.0-beta.79";
-import { updatePopupEnabled, handWords, onHandChange } from "./popups.js?v=5.0.0-beta.79";
-import { sketch } from "./sketch.js?v=5.0.0-beta.79";
-import { leaveData } from "./csv-import.js?v=5.0.0-beta.79";
-import { profileUnitsChanged } from "./profile.js?v=5.0.0-beta.79";
+import "./legend-basemaps.js?v=5.0.0-beta.80";   // first: keeps the files running in the order they were written in (see app.js)
+import { resolveUnits, wholeNumberText, metresOf, lengthText } from "../lib/units.js?v=5.0.0-beta.80";
+import { pathIn3d, distinctPoints, halfwayAlong } from "../lib/threed.js?v=5.0.0-beta.80";
+import { state, late } from "./state.js?v=5.0.0-beta.80";
+import { $, params, cfg, F, S } from "./config.js?v=5.0.0-beta.80";
+import { Portal, reactiveUtils, toolEl, dropEl, Graphic, intl } from "./sdk.js?v=5.0.0-beta.80";
+import { mapView } from "./views.js?v=5.0.0-beta.80";
+import { openPanel, togglePanel } from "./ui.js?v=5.0.0-beta.80";
+import { updatePopupEnabled, handWords, onHandChange } from "./popups.js?v=5.0.0-beta.80";
+import { sketch } from "./sketch.js?v=5.0.0-beta.80";
+import { leaveData } from "./csv-import.js?v=5.0.0-beta.80";
+import { profileUnitsChanged } from "./profile.js?v=5.0.0-beta.80";
 late.portalUnits = portalUnits;   // for the start-up files, which run before this one (see late in state.js)
 
 export let coordWidget = null;
