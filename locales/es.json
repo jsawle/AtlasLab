@@ -1,7 +1,7 @@
 {
   "locale": "es",
   "name": "Español",
-  "version": "1.21",
+  "version": "1.22",
   "dir": "ltr",
   "strings": {
     "skipToTools": "Ir a las herramientas del mapa",
@@ -108,7 +108,7 @@
     "colorBy": "Colorear puntos por",
     "sizeBy": "Dimensionar puntos por",
     "columns3d": "Mostrar como columnas en 3D",
-    "columns3dHint": "Cada punto se convierte en una columna. Cuanto más alta la columna, mayor es el número.",
+    "columns3dHint": "Cada punto se convierte en una columna, con la forma de los puntos. Cuanto más alta la columna, mayor es el número.",
     "labelBy": "Etiquetar puntos con",
     "styleSimple": "Ubicaciones",
     "styleSimpleHint": "Solo puntos en un mapa",
